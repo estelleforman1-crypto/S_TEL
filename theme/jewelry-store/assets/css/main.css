@@ -175,6 +175,11 @@ p { margin: 0 0 1em; }
 	width: auto !important; float: none !important; margin: 0 !important; text-align: center;
 	display: flex; flex-direction: column; align-items: center;
 }
+/* Portfolio: three larger tiles per row, works are shown, not sold. */
+@media (min-width: 900px) { .jwt-tiles--portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; } }
+.jwt-portfolio__intro { text-align: center; margin-block-end: 48px; }
+.jwt-portfolio__prompt { margin-block: 64px 16px; padding-block-start: 48px; border-block-start: 1px solid var(--jwt-line); }
+.jwt-portfolio__prompt p { margin: 0 0 4px; }
 .jwt-tile { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .jwt-tile__link, .woocommerce ul.products li.product a.woocommerce-LoopProduct-link { display: block; text-decoration: none; width: 100%; }
 .jwt-tile__img, .woocommerce ul.products li.product a img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--jwt-soft); margin: 0 0 14px !important; }

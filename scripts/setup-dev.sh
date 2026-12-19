@@ -116,5 +116,6 @@ install_lang core "" "$WP_VERSION" "$WP_DIR/wp-content/languages" || echo "WARN:
 install_lang plugins woocommerce "$WC_VERSION" "$WP_DIR/wp-content/languages/plugins" || echo "WARN: WooCommerce language packs not installed"
 
 $WP eval-file "$ROOT/scripts/seed-demo.php"
+$WP eval-file "$ROOT/scripts/seed-portfolio.php"
 touch .dev/.setup-complete
 "$ROOT/scripts/dev-info.sh"

@@ -56,6 +56,17 @@ Same as made to order, with two differences:
 
 Reference photos are private. Open them from the request screen (you must be logged in).
 
+### Portfolio (experimental work, not for sale)
+
+The **Portfolio** page in the menu shows a grid of works. Each work is a page:
+
+1. **Pages > Add New**. Title, description, and a **Featured image** (portrait, at least 900 × 1125 pixels).
+2. In the page settings, set **Parent** to **Portfolio**. **Order** sets its place in the grid (1 comes first).
+3. Optional **Excerpt**: one short line under the picture, such as the technique.
+4. Hebrew and French title, excerpt and text: the **Translations** box, as for other pages.
+
+Works have no price and no basket button. Every work page invites visitors to ask for a commission instead. To hide a work, set it back to **Draft**.
+
 ## 5. Money
 
 - Each deposit and balance is its own small order ("Deposit for order #N", "Balance for order #N"). The commission order shows the total, what is paid and what is outstanding. You do not need to calculate anything.

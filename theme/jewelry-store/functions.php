@@ -33,6 +33,7 @@ add_action(
 		add_image_size( 'jwt-hero', 2400, 1350, true );
 		add_image_size( 'jwt-panel', 1600, 1000, true );
 		add_image_size( 'jwt-portrait', 900, 1125, true );
+		add_post_type_support( 'page', 'excerpt' ); // Portfolio works show their excerpt under the picture.
 	}
 );
 
@@ -177,4 +178,28 @@ function jwt_contact_links(): array {
 		}
 	}
 	return $links;
+}
+
+/** The Portfolio page (slug "portfolio"), or null when it does not exist. */
+function jwt_portfolio_page(): ?WP_Post {
+	$page = get_page_by_path( 'portfolio' );
+	return $page instanceof WP_Post && 'publish' === $page->post_status ? $page : null;
+}
+
+/** True on a single work: a page whose parent is the Portfolio page. */
+function jwt_is_portfolio_work(): bool {
+	$portfolio = jwt_portfolio_page();
+	return $portfolio && is_page() && (int) wp_get_post_parent_id( get_queried_object_id() ) === $portfolio->ID;
+}
+
+/** Portfolio pieces are not sold: invite a commission instead. */
+function jwt_portfolio_commission_prompt(): void {
+	$commissions = get_page_by_path( 'commissions' );
+	if ( ! $commissions ) {
+		return;
+	}
+	echo '<section class="jwt-portfolio__prompt jwt-center">';
+	echo '<p>' . esc_html__( 'Interested in a piece like this?', 'jewelry-store' ) . '</p>';
+	echo '<a class="jwt-link" href="' . esc_url( get_permalink( $commissions ) ) . '">' . esc_html__( 'Ask for a commission', 'jewelry-store' ) . '</a>';
+	echo '</section>';
 }

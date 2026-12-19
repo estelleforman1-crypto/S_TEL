@@ -171,3 +171,15 @@ msgstr "Menu"
 #: index.php:14
 msgid "Nothing found"
 msgstr "Aucun résultat"
+
+msgid "No works yet."
+msgstr "Aucune œuvre pour le moment."
+
+msgid "Interested in a piece like this?"
+msgstr "Une pièce comme celle-ci vous intéresse ?"
+
+msgid "Ask for a commission"
+msgstr "Demander une commande"
+
+msgid "Back to portfolio"
+msgstr "Retour au portfolio"

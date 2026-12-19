@@ -171,3 +171,15 @@ msgstr "תפריט"
 #: index.php:14
 msgid "Nothing found"
 msgstr "לא נמצאו תוצאות"
+
+msgid "No works yet."
+msgstr "עדיין אין עבודות."
+
+msgid "Interested in a piece like this?"
+msgstr "מתעניינים ביצירה כזו?"
+
+msgid "Ask for a commission"
+msgstr "לבקשת הזמנה אישית"
+
+msgid "Back to portfolio"
+msgstr "חזרה לפורטפוליו"
