@@ -1311,3 +1311,13 @@ msgstr ""
 #: templates/quote.php:81
 msgid "Payment is made on the secure payment page. The amount is fixed by this quote."
 msgstr ""
+
+msgid "Order a custom similar piece"
+msgstr ""
+
+msgid "This exact piece is unique. A similar one can be made for you."
+msgstr ""
+
+#, php-format
+msgid "A piece similar to \"%s\"."
+msgstr ""

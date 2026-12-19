@@ -1313,3 +1313,13 @@ msgstr "Refuser"
 #: templates/quote.php:81
 msgid "Payment is made on the secure payment page. The amount is fixed by this quote."
 msgstr "Le paiement se fait sur la page de paiement sécurisée. Le montant est fixé par ce devis."
+
+msgid "Order a custom similar piece"
+msgstr "Commander une pièce similaire sur mesure"
+
+msgid "This exact piece is unique. A similar one can be made for you."
+msgstr "Cette pièce est unique. Une pièce similaire peut être réalisée pour vous."
+
+#, php-format
+msgid "A piece similar to \"%s\"."
+msgstr "Une pièce similaire à « %s »."

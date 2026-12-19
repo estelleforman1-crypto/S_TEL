@@ -1313,3 +1313,13 @@ msgstr "דחייה"
 #: templates/quote.php:81
 msgid "Payment is made on the secure payment page. The amount is fixed by this quote."
 msgstr "התשלום מתבצע בעמוד התשלום המאובטח. הסכום נקבע בהצעה זו."
+
+msgid "Order a custom similar piece"
+msgstr "להזמנת פריט דומה בהתאמה אישית"
+
+msgid "This exact piece is unique. A similar one can be made for you."
+msgstr "הפריט הזה יחיד במינו. אפשר להכין עבורך פריט דומה."
+
+#, php-format
+msgid "A piece similar to \"%s\"."
+msgstr "פריט דומה ל־\"%s\"."

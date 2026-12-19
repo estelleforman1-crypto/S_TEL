@@ -356,6 +356,16 @@ class JW_Requests {
 		echo '</form>';
 	}
 
+	/** Starting text when the visitor came from "Order a custom similar piece" (?jw_similar=product ID). */
+	private static function similar_brief(): string {
+		$product = wc_get_product( absint( $_GET['jw_similar'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification -- read-only prefill.
+		if ( ! $product || 'publish' !== $product->get_status() ) {
+			return '';
+		}
+		/* translators: %s: product name */
+		return sprintf( __( 'A piece similar to "%s".', 'jewelry-workflows' ), $product->get_name() ) . "\n" . $product->get_permalink() . "\n\n";
+	}
+
 	/** [jw_commission_form] for bespoke briefs with optional reference photos. */
 	public static function commission_form_shortcode(): string {
 		$max = (int) JW_Settings::get( 'upload_max_files' );
@@ -365,7 +375,7 @@ class JW_Requests {
 		<form id="jw-request" class="jw-form jw-form--commission" method="post" enctype="multipart/form-data" novalidate>
 			<?php echo self::notices(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div class="jw-field"><label for="jw-brief"><?php esc_html_e( 'Describe the piece you have in mind', 'jewelry-workflows' ); ?> <span aria-hidden="true">*</span></label>
-				<textarea id="jw-brief" name="jw[brief]" rows="6" required><?php echo esc_textarea( self::old( 'brief' ) ); ?></textarea></div>
+				<textarea id="jw-brief" name="jw[brief]" rows="6" required><?php echo esc_textarea( self::old( 'brief', self::similar_brief() ) ); ?></textarea></div>
 			<div class="jw-field"><label for="jw-prefs"><?php esc_html_e( 'Size and material preferences (optional)', 'jewelry-workflows' ); ?></label>
 				<textarea id="jw-prefs" name="jw[prefs]" rows="2"><?php echo esc_textarea( self::old( 'prefs' ) ); ?></textarea></div>
 			<div class="jw-field"><label for="jw-photos"><?php esc_html_e( 'Reference photos (optional)', 'jewelry-workflows' ); ?></label>

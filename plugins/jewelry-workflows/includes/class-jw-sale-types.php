@@ -19,6 +19,7 @@ class JW_Sale_Types {
 		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'admin_save' ) );
 		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'purchase_terms' ), 25 );
 		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'maybe_swap_add_to_cart' ), 1 );
+		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'similar_piece_link' ), 31 );
 		add_filter( 'woocommerce_loop_add_to_cart_link', array( __CLASS__, 'loop_link' ), 10, 2 );
 		add_action( 'woocommerce_product_query', array( __CLASS__, 'filter_catalog' ) );
 	}
@@ -113,12 +114,32 @@ class JW_Sale_Types {
 			echo '<li>' . esc_html( sprintf( __( 'A %s%% deposit starts production. The balance is due when the piece is ready, before shipping or pickup.', 'jewelry-workflows' ), (int) JW_Settings::get( 'mto_deposit_percent' ) ) ) . '</li>';
 			echo '</ul>';
 		} else {
-			$one = $product->managing_stock() && 1 === (int) $product->get_stock_quantity() && ! $product->is_type( 'variable' );
+			$one = self::is_one_of_a_kind( $product );
 			echo '<p class="jw-terms__type">' . esc_html( $one ? __( 'One of a kind, ready to ship', 'jewelry-workflows' ) : __( 'Ready to ship', 'jewelry-workflows' ) ) . '</p><ul>';
 			echo '<li>' . esc_html__( 'Full payment at checkout. Delivery cost is shown before you pay.', 'jewelry-workflows' ) . '</li>';
+			if ( $one ) {
+				echo '<li>' . esc_html__( 'This exact piece is unique. A similar one can be made for you.', 'jewelry-workflows' ) . '</li>';
+			}
 			echo '</ul>';
 		}
 		echo '</div>';
+	}
+
+	/** A ready piece sold as a single unit: stock managed, quantity 1 (or sold out after its one sale). */
+	public static function is_one_of_a_kind( WC_Product $product ): bool {
+		return 'ready' === self::type( $product ) && ! $product->is_type( 'variable' ) && $product->managing_stock()
+			&& $product->get_sold_individually() && (int) $product->get_stock_quantity() <= 1;
+	}
+
+	/** One-of-a-kind pieces: offer a similar piece as a commission, prefilled with this piece. */
+	public static function similar_piece_link(): void {
+		global $product;
+		$page = get_page_by_path( 'commissions' );
+		if ( ! $product instanceof WC_Product || ! $page || ! self::is_one_of_a_kind( $product ) ) {
+			return;
+		}
+		$url = add_query_arg( 'jw_similar', $product->get_id(), get_permalink( $page ) ) . '#jw-request';
+		echo '<p class="jw-similar"><a class="jw-button jw-button--ghost" href="' . esc_url( $url ) . '">' . esc_html__( 'Order a custom similar piece', 'jewelry-workflows' ) . '</a></p>';
 	}
 
 	public static function maybe_swap_add_to_cart(): void {

@@ -117,5 +117,6 @@ install_lang plugins woocommerce "$WC_VERSION" "$WP_DIR/wp-content/languages/plu
 
 $WP eval-file "$ROOT/scripts/seed-demo.php"
 $WP eval-file "$ROOT/scripts/seed-portfolio.php"
+$WP eval-file "$ROOT/scripts/seed-products.php"
 touch .dev/.setup-complete
 "$ROOT/scripts/dev-info.sh"
