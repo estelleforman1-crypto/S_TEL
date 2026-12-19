@@ -156,6 +156,8 @@ p { margin: 0 0 1em; }
 }
 .jwt-button--ghost, .jw-button--ghost { background: transparent; color: var(--jwt-ink); }
 .jwt-button--ghost:hover, .jw-button--ghost:hover { background: var(--jwt-soft); color: var(--jwt-ink); }
+.jw-similar { margin: 12px 0 0; }
+.jw-similar .jw-button { width: 100%; text-decoration: none; }
 .woocommerce button.button:disabled, .woocommerce button.button.disabled, .woocommerce a.button.disabled { opacity: 0.45; background: var(--jwt-ink); color: #fff; }
 .jwt-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .jwt-actions--center { justify-content: center; }
@@ -175,6 +177,11 @@ p { margin: 0 0 1em; }
 	width: auto !important; float: none !important; margin: 0 !important; text-align: center;
 	display: flex; flex-direction: column; align-items: center;
 }
+/* Portfolio: three larger tiles per row, works are shown, not sold. */
+@media (min-width: 900px) { .jwt-tiles--portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; } }
+.jwt-portfolio__intro { text-align: center; margin-block-end: 48px; }
+.jwt-portfolio__prompt { margin-block: 64px 16px; padding-block-start: 48px; border-block-start: 1px solid var(--jwt-line); }
+.jwt-portfolio__prompt p { margin: 0 0 4px; }
 .jwt-tile { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .jwt-tile__link, .woocommerce ul.products li.product a.woocommerce-LoopProduct-link { display: block; text-decoration: none; width: 100%; }
 .jwt-tile__img, .woocommerce ul.products li.product a img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--jwt-soft); margin: 0 0 14px !important; }
@@ -213,12 +220,14 @@ p { margin: 0 0 1em; }
 .woocommerce div.product .stock { color: var(--jwt-ink-2); font-size: 13px; }
 .woocommerce div.product .stock.out-of-stock { color: var(--jwt-error); }
 .woocommerce div.product form.cart { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.woocommerce div.product form.cart::before, .woocommerce div.product form.cart::after { display: none; } /* WooCommerce clearfix would add gaps in the flex row. */
 .woocommerce div.product form.cart .variations { width: 100%; margin-block-end: 0; }
 .woocommerce div.product form.cart .variations th, .woocommerce div.product form.cart .variations td { display: block; text-align: start; padding: 0; line-height: 1.4; }
 .woocommerce div.product form.cart .variations label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 400; }
 .woocommerce div.product form.cart .single_variation_wrap { width: 100%; }
 .woocommerce .quantity .qty { min-height: 48px; width: 72px; border: 1px solid var(--jwt-line); text-align: center; }
 .woocommerce div.product form.cart .button { flex: 1 1 200px; }
+.woocommerce div.product form.cart .quantity:has(input[type="hidden"]) { display: none; } /* Sold one at a time: no quantity box, no gap. */
 .product_meta { font-size: 12px; color: var(--jwt-muted); margin-block-start: 24px; }
 .woocommerce div.product .woocommerce-tabs ul.tabs { padding: 0; margin: 0 0 16px; border-block-end: 1px solid var(--jwt-line); }
 .woocommerce div.product .woocommerce-tabs ul.tabs::before { display: none; }

@@ -34,7 +34,17 @@ fi
 mkdir -p "$WP_DIR" .dev/mail .dev/private-uploads
 
 if [ ! -f "$WP_DIR/wp-load.php" ]; then
-  $WP core download --version="$WP_VERSION" --skip-content
+  # Same release zip as "wp core download", fetched from downloads.wordpress.org
+  # (networks that allow only that host, such as Claude Code cloud sessions, still work).
+  coretmp="$(mktemp -d)"
+  if curl -fsSL --retry 3 -o "$coretmp/wp.zip" "https://downloads.wordpress.org/release/wordpress-${WP_VERSION}.zip"; then
+    extract "$coretmp/wp.zip" "$coretmp"
+    rm -rf "$coretmp/wordpress/wp-content"
+    cp -a "$coretmp/wordpress/." "$WP_DIR/"
+  else
+    $WP core download --version="$WP_VERSION" --skip-content
+  fi
+  rm -rf "$coretmp"
 fi
 mkdir -p "$WP_DIR/wp-content/plugins" "$WP_DIR/wp-content/themes" "$WP_DIR/wp-content/mu-plugins"
 
@@ -106,5 +116,7 @@ install_lang core "" "$WP_VERSION" "$WP_DIR/wp-content/languages" || echo "WARN:
 install_lang plugins woocommerce "$WC_VERSION" "$WP_DIR/wp-content/languages/plugins" || echo "WARN: WooCommerce language packs not installed"
 
 $WP eval-file "$ROOT/scripts/seed-demo.php"
+$WP eval-file "$ROOT/scripts/seed-portfolio.php"
+$WP eval-file "$ROOT/scripts/seed-products.php"
 touch .dev/.setup-complete
 "$ROOT/scripts/dev-info.sh"

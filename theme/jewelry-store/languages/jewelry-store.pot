@@ -169,3 +169,15 @@ msgstr ""
 #: index.php:14
 msgid "Nothing found"
 msgstr ""
+
+msgid "No works yet."
+msgstr ""
+
+msgid "Interested in a piece like this?"
+msgstr ""
+
+msgid "Ask for a commission"
+msgstr ""
+
+msgid "Back to portfolio"
+msgstr ""
